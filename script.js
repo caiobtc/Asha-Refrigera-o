@@ -85,7 +85,7 @@ const contatos = [
     {
         tipo: 'E-mail',
         icone: 'bi-envelope',
-        texto: 'jasharefrigeracao@gmail.com',
+        texto: 'asharefrigeracao@gmail.com',
         link: `mailto:${EMAIL}`,
         classe: 'email'
     },
