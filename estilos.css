@@ -1,0 +1,499 @@
+/* estilos.css - ATUALIZADO */
+:root {
+    --azul-principal: #3498db;
+    --azul-escuro: #2980b9;
+    --azul-claro: #5dade2;
+    --verde-whatsapp: #25D366;
+    --cinza-claro: #f8f9fa;
+    --cinza-escuro: black;
+}
+
+/* Animações */
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilos Gerais */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+.animacao-aparecer {
+    animation: aparecer 0.6s ease-out forwards;
+}
+
+.animacao-flutuar {
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Hero Section - ATUALIZADO */
+.hero-bg {
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-principal), var(--azul-claro));
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 140px;
+    padding-bottom: 80px;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    filter: blur(3rem);
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: 10%;
+    width: 24rem;
+    height: 24rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    filter: blur(3rem);
+}
+
+.hero-titulo {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.imagem-hero {
+    height: 500px;
+    object-fit: cover;
+}
+
+.overlay-hero {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+}
+
+@media (max-width: 768px) {
+    .hero-titulo {
+        font-size: 2.5rem;
+    }
+}
+
+/* Navbar - ATUALIZADO */
+.navbar {
+    background-color: black !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+}
+
+.navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--azul-principal) !important;
+}
+
+/* Estatísticas - ATUALIZADO */
+.estatistica-container {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.estatistica-item {
+    text-align: center;
+    position: relative;
+}
+
+.estatistica-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.estatistica-valor {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.estatistica-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .estatistica-item:not(:last-child)::after {
+        display: none;
+    }
+    .estatistica-container {
+        gap: 2rem;
+    }
+}
+
+/* Seção de Serviços - ATUALIZADO */
+.servicos-section {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+}
+
+.servico-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.servico-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.icone-servico {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.servico-card:hover .icone-servico {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Seção de Equipamentos - ATUALIZADO */
+.equipamentos-section {
+    padding: 5rem 0;
+    background: white;
+}
+
+.equipamento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.equipamento-item {
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    border-radius: 1rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.equipamento-item:hover {
+    background: linear-gradient(145deg, var(--azul-principal), var(--azul-escuro));
+    transform: translateY(-5px);
+    border-color: var(--azul-principal);
+}
+
+.equipamento-item:hover .equipamento-icone,
+.equipamento-item:hover .equipamento-nome {
+    color: white !important;
+}
+
+.equipamento-icone {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--azul-principal);
+    transition: color 0.3s ease;
+}
+
+.equipamento-nome {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+/* Seção de Segmentos - ATUALIZADO */
+.segmentos-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-principal));
+}
+
+.segmento-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.segmento-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.segmento-icone {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+/* Seção Por que Escolher - ATUALIZADO */
+.porque-escolher-section {
+    padding: 5rem 0;
+    background: #f8f9fa;
+}
+
+.lista-beneficios {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lista-beneficios li {
+    padding: 0.75rem 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.lista-beneficios li::before {
+    content: '✓';
+    color: var(--azul-principal);
+    font-weight: bold;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+.imagem-destaque {
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Seção de Contato - ATUALIZADO */
+.contato-section {
+    padding: 5rem 0;
+    background: white;
+}
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.contato-card {
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.contato-card:hover {
+    transform: translateY(-5px);
+    text-decoration: none;
+    color: white;
+}
+
+.contato-card.whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+}
+
+.contato-card.email {
+    background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
+}
+
+.contato-card.instagram {
+    background: linear-gradient(135deg, #E4405F, #833AB4);
+}
+
+.contato-card.linkedin {
+    background: linear-gradient(135deg, #0077B5, #0A66C2);
+}
+
+.contato-icone {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* CTA Section - ATUALIZADO */
+.cta-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-principal));
+}
+
+/* Footer - ATUALIZADO */
+.footer {
+    background: var(--cinza-escuro);
+    color: white;
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-links li:hover {
+    color: white;
+}
+
+.footer-contato {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-contato li {
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* WhatsApp Float Button - ATUALIZADO */
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: var(--verde-whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-float i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* Botões Personalizados */
+.btn-whatsapp {
+    background: var(--verde-whatsapp);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-outline-light {
+    border-width: 2px;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: var(--azul-principal);
+}
+
+/* Títulos das Seções */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .equipamento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contato-grid {
+        grid-template-columns: 1fr;
+    }
+}
