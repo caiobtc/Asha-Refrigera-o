@@ -93,7 +93,7 @@ const contatos = [
         tipo: 'Instagram',
         icone: 'bi-instagram',
         texto: '@asharefrigeracao',
-        link: 'https://instagram.com',
+        link: 'https://instagram.com/asharefrigeracao/',
         classe: 'instagram'
     },
     {
